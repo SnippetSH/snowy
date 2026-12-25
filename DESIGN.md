@@ -5,7 +5,7 @@ colors:
   paper: "oklch(95.5% 0.010 258)"
   paper-2: "oklch(91.5% 0.016 258)"
   paper-3: "oklch(87% 0.022 258)"
-  shade: "oklch(74% 0.042 257)"
+  shade: "oklch(78% 0.042 257)"
   shade-ink: "oklch(22% 0.045 260)"
   ink: "oklch(25% 0.045 260)"
   ink-2: "oklch(38% 0.05 258)"
@@ -143,7 +143,7 @@ Every colour comes from the captures: snow in light, snow in shadow, the shadow 
 - **Lit Snow** (oklch(95.5% 0.010 258), about #ecf0f7): the page ground for the first and last bands and the colophon.
 - **Packed Snow** (oklch(91.5% 0.016 258)): hover wash behind the quiet button, and the ground under code in release notes.
 - **Snow Bank** (oklch(87% 0.022 258)): the wash inside capture frames before the image paints.
-- **Snow in Shadow** (oklch(74% 0.042 257), #9aacc6): the middle band ground and the empty play-video frame. Measured as the bluest decile of snow pixels in captures 1 and 2 (oklch(67% 0.061 257), #7d97bb), then lifted to 74% and calmed to 0.042 chroma at the owner's request; Deep Shadow Ink on it reads at 7.5:1.
+- **Snow in Shadow** (oklch(78% 0.042 257), #a7b9d3): the middle band ground and the empty play-video frame. Measured as the bluest decile of snow pixels in captures 1 and 2 (oklch(67% 0.061 257), #7d97bb), then calmed to 0.042 chroma and lifted to 74%, then 78%, at the owner's request; Deep Shadow Ink on it reads at 8.7:1.
 - **Shadow Ink** (oklch(25% 0.045 260)): headings, wordmark, button text. In the shade band text uses the slightly deeper **Deep Shadow Ink** (oklch(22% 0.045 260)), which also becomes that band's focus colour.
 - **Soft Ink** (oklch(38% 0.05 258)): lede, masthead link, secondary links, quiet button border.
 - **Faded Ink** (oklch(47% 0.04 258)): file names, version line, release dates, colophon line, and the handwritten yard caption.
@@ -166,19 +166,19 @@ Every colour comes from the captures: snow in light, snow in shadow, the shadow 
 - **Headline** (400, clamp 2.75rem to 4.5rem, line-height 1.02, 13 to 14ch measure): band heads such as "눈사람 세울 자리를 찾아서".
 - **Wordmark** (400, 2.25rem, line-height 1; 1.5rem in the colophon): "Snowy" in the pen face.
 - **Note** (400, 1.25rem, line-height 1.15, balanced, Faded Ink): the one handwritten caption under the yard capture, "집 근처에 첫 눈사람을 꾸밀 만큼의 아이템이 숨어있어요". Deliberately quiet: it whispers under the picture rather than competing with the head.
-- **Title** (400, 2rem, line-height 1.1): the place name under a capture, standing alone ("얼어붙은 분수", "노천 온천").
+- **Title** (400, 2rem, line-height 1.1): the place name under a capture, standing alone ("얼어붙은 분수", "노천 온천", "따뜻한 방").
 - **Lead** (400, clamp 1.125rem to 1.375rem, line-height 1.55, 32ch): the one-line description under the hero and the band lede.
 - **Body** (400, 1.0625rem, line-height 1.6, 65ch max for plain paragraphs): captions, platform notes.
-- **Label** (400, 0.9375rem): file names, version line, release dates, colophon, the play toggle.
+- **Label** (400, 0.9375rem): file names, version line, release dates, colophon.
 - **Code** (system monospace, 0.92em, on Packed Snow with a 4px corner): inline code and code blocks inside release notes only.
 
 **The Pencil and Print Rule.** The pen face writes heads, notes, names and the wordmark; the sans writes anything longer than one line and every control. Buttons never use the pen face.
 
 ## Layout
 
-A centred container (1320px max, 56px gutters, 24px under 60rem, 18px under 40rem) holds a 12-column grid with 32px column gaps (16px under 40rem). Placement is deliberately uneven: the hero line spans 7 columns with the lede and downloads in columns 8 to 12; in the shade band the head takes 7 columns, then the fountain capture takes 8 columns and the hot-spring capture sits in the last 4 dropped by 96px; the download band puts the yard capture, its caption and the release notes in 7 columns and the download copy in columns 9 to 12.
+A centred container (1320px max, 56px gutters, 24px under 60rem, 18px under 40rem) holds a 12-column grid with 32px column gaps (16px under 40rem). Placement is deliberately uneven: the hero line spans 7 columns with the lede and downloads in columns 8 to 12; in the shade band the head takes 7 columns, then the fountain capture takes 8 columns across two rows, and the hot-spring and bedroom captures (the bedroom is the page's only warm interior) stack in the last 4 columns, one per row, so the pair is exactly as tall as the fountain and the three captions share a bottom line; the download band puts the yard capture, its caption and the release notes in 7 columns and the download copy in columns 9 to 12.
 
-On desktop (from 60.0625rem) the shade band is exactly one screen: `min-height: 100svh`, content centred vertically, 64px block padding, a one-line head across columns 1 to 9, the fountain frame capped at `100svh - 360px` and the hot-spring frame at 85% of that with a 64px drop. Photos are sized by the screen's height so the band never spills.
+On desktop (from 60.0625rem) the shade band is exactly one screen: `min-height: 100svh`, content centred vertically, 64px block padding, a one-line head across columns 1 to 9, the fountain frame keeps the full column width and is capped at `100svh - 360px` (on short screens the cap crops it, holding the fountain's snowman at 50% 40%). The stacked pair has no aspect ratio of its own there: each frame fills what its row leaves after the caption and crops to it, the hot spring held at 50% 55% (the lantern) and the bedroom at 50% 25% (the bed under the window). Under 60rem the three return to their own ratios (1148:792, 1280:800, 840:787) in one column. Photos are sized by the screen's height so the band never spills.
 
 The play-video frame spans the container at the screen's remaining height (clamp 300px to 680px of `100svh - 390px`) so the first viewport holds the frame, the hero line and both downloads; under 60rem it falls back to 16:9. Section rhythm is 120px for the shade band below desktop and 152px/120px around the download band (80 to 104px under 60rem, 64 to 80px under 40rem). The download section is at least one screen tall (`min-height: 100svh`) and carries `scroll-margin-top: calc(64px - 152px)` (there is no root `scroll-padding-top`), so an anchor jump or glide to #download lands with its content 64px from the top and no shade band showing. Below 60rem every grid collapses to one column and the download copy moves above its picture and notes; below 40rem buttons go full width.
 
@@ -208,7 +208,7 @@ Soft pills, one filled, one outlined.
 Inherit colour with a 1px underline at 0.2em offset. Masthead and secondary links sit in Soft Ink with a 40% underline; hover turns the text to Shadow Ink and the underline to carrot.
 
 ### Play-video frame (signature)
-A 6px-rounded frame across the container filled with Snow in Shadow. When footage exists it is a muted looping video that plays only when visible and when reduced motion is off, with an ink pill toggle ("영상 멈춤" / "영상 재생", 44px tall) bottom right, shown only when scripts run. Until the owner records footage the frame stays an empty shade wash by request.
+A 6px-rounded frame across the container holding the owner's 20 s trailer, re-encoded to 1600x900 at 30fps as AV1 WebM with an H.264 MP4 fallback (each `<source>` names its codec, so browsers without AV1 take the MP4) and a first-frame poster; `object-position: 50% 30%` keeps hats in view in the wide frame. It is muted and looping and plays only when visible and when reduced motion is off. The whole frame is one button that pauses and resumes it (labelled "영상 멈춤" / "영상 재생"); while paused a 72px round ink play mark sits in the centre. The button is hidden when scripts do not run. With no footage the frame is an empty Snow in Shadow wash.
 
 ### Capture frame
 Owner captures only, in a 6px-rounded frame on a Snow Bank wash with fixed aspect ratios, captioned by a pen-face place name only.
@@ -231,7 +231,7 @@ One row: twig prop and small wordmark, "Made with Godot" (marked `lang="en"`) in
 ## Do's and Don'ts
 
 ### Do:
-- **Do** take every new colour from a capture or in-game item, and keep Snow in Shadow (oklch(74% 0.042 257)) at full strength as a band ground.
+- **Do** take every new colour from a capture or in-game item, and keep Snow in Shadow (oklch(78% 0.042 257)) at full strength as a band ground.
 - **Do** keep carrot (oklch(72% 0.175 50)) for the filled download control, with Shadow Ink text on it.
 - **Do** write heads and one-line notes in Nanum Pen Script at weight 400, and everything longer in Gowun Dodum.
 - **Do** set props cut from the game sparingly beside handwritten text, rotated a few degrees, decorative and hidden from assistive tech.

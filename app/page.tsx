@@ -7,6 +7,7 @@ import { PLAY_VIDEO, RELEASES_URL, REPO_URL } from "@/lib/site";
 
 import fountain from "@/assets/scenes/fountain.jpg";
 import hotSpring from "@/assets/scenes/hot-spring.jpg";
+import bedroom from "@/assets/scenes/bedroom.jpg";
 import yard from "@/assets/scenes/yard.jpg";
 import coalFace from "@/assets/props/coal-face.png";
 import twig from "@/assets/props/twig.png";
@@ -132,6 +133,20 @@ export default async function Home() {
               </div>
               <figcaption>
                 <span className="scene-name">노천 온천</span>
+              </figcaption>
+            </figure>
+
+            <figure className="scene scene--bed">
+              <div className="scene-frame" data-slot="scene-bed" data-kind="product" data-alt="방 안 침대 위의 눈사람">
+                <Image
+                  src={bedroom}
+                  sizes="(min-width: 60rem) 30vw, 100vw"
+                  placeholder="blur"
+                  alt="따뜻한 방 안, 빨간 줄무늬 이불을 덮은 침대 위에 검은 모자와 빨간 목도리를 한 작은 눈사람이 앉아 있다. 바닥에는 빨간 동심원 무늬 러그가 깔려 있다."
+                />
+              </div>
+              <figcaption>
+                <span className="scene-name">따뜻한 방</span>
               </figcaption>
             </figure>
 

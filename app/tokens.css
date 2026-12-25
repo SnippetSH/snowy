@@ -1,7 +1,7 @@
 /* Snowy tokens. Every colour is measured from the game captures (assets/scenes):
  * paper    lit snow, capture highlights oklch(93% 0.005 229) lifted to 95.5%
  * shade    snow in shadow, the bluest decile of snow pixels in captures 1 and 2: oklch(67% 0.061 257), #7d97bb,
- *          lifted to 74% and calmed to 0.042 chroma at the owner's request: #9aacc6
+ *          calmed to 0.042 chroma and lifted to 74%, then 78%, at the owner's request: #a7b9d3
  * ink      the shadow hue taken down to 25%
  * accent   the carrot from the in-game toolbar: oklch(72.3% 0.188 50), held at 0.175 chroma */
 :root {
@@ -24,7 +24,7 @@
   --color-paper: oklch(95.5% 0.010 258);
   --color-paper-2: oklch(91.5% 0.016 258);
   --color-paper-3: oklch(87% 0.022 258);
-  --color-shade: oklch(74% 0.042 257);
+  --color-shade: oklch(78% 0.042 257);
   --color-shade-ink: oklch(22% 0.045 260);
   --color-ink: oklch(25% 0.045 260);
   --color-ink-2: oklch(38% 0.05 258);

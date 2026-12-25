@@ -1,5 +1,5 @@
 /* Hallmark · shape: a snowfield in daylight, lit then shaded then lit, with toolbar props set down on it · genre: playful · theme: custom · job: try · idea: "the page is the game's own snow by day: lit snow and its blue shadow are the only grounds, and items from the in-game toolbar lie on it like things set down while building" · vibe: "quiet daylight snow, one carrot, pencilled notes"
- * paper: oklch(95.5% 0.010 258) · accent: oklch(72% 0.175 50) · display: Nanum Pen Script · body: Gowun Dodum · hero: the play video across the container at the screen's remaining height, the handwritten line and two downloads under it · nav: the wordmark and one download link, no rule · footer: one row, twig and wordmark, a line, two links · imagery: the owner's 20 s trailer (silent loop, AV1 and H.264), screenshots 3 (owner's captures, data-kind product), toolbar props 2 cut from capture 1 · copy: owner-edited (head, buttons, footer line) · signature: the game's own coal pieces and twig set down beside the last screen and the footer
+ * paper: oklch(95.5% 0.010 258) · accent: oklch(72% 0.175 50) · display: Nanum Pen Script · body: Gowun Dodum · hero: the play video across the container at the screen's remaining height, the handwritten line and two downloads under it · nav: the wordmark and one download link, no rule · footer: one row, twig and wordmark, a line, two links · imagery: the owner's 20 s trailer (silent loop, AV1 and H.264), screenshots 4 (owner's captures, data-kind product), toolbar props 2 cut from capture 1 · copy: owner-edited (head, buttons, footer line) · signature: the game's own coal pieces and twig set down beside the last screen and the footer
  * axes: light/handwritten/warm · posture: committed, the shade band carries the middle of the page · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, the hero video is the owner's 20 s trailer rather than a 6 to 10 s loop; kept whole as the owner cut it, silent, with a pause control */
 /* Hallmark · dismissed 77 · the owner fixed the page as play video, one line, play scenes, download, so three sections and the footer are the whole page */
@@ -190,13 +190,19 @@ html:not(.js) .play-surface { display: none; }
 .places-head h2 { font-size: var(--text-section); line-height: 1.02; max-width: 14ch; }
 .places-lede { margin-top: var(--space-md); font-size: var(--text-lead); }
 
-.scene--fountain { grid-column: 1 / span 8; grid-row: 2; }
-.scene--spring { grid-column: 9 / span 4; grid-row: 2; align-self: start; margin-top: var(--space-3xl); }
+/* the fountain large on the left; the hot spring and the warm room stacked beside it, together as tall as the fountain */
+.scene--fountain { grid-column: 1 / span 8; grid-row: 2 / span 2; }
+.scene--spring { grid-column: 9 / span 4; grid-row: 2; }
+.scene--bed { grid-column: 9 / span 4; grid-row: 3; }
 
 .scene-frame { border-radius: var(--radius-frame); background: var(--color-paper-3); }
 .scene-frame > img { outline: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; border-radius: inherit; }
-.scene--fountain .scene-frame { aspect-ratio: 1440 / 792; }
-.scene--spring .scene-frame { aspect-ratio: 1; }
+.scene--fountain .scene-frame { aspect-ratio: 1148 / 792; }
+.scene--spring .scene-frame { aspect-ratio: 1280 / 800; }
+.scene--bed .scene-frame { aspect-ratio: 840 / 787; }
+/* where a frame is wider than its picture, keep the snowman: on the lantern, and on the bed under the window */
+.scene--spring .scene-frame > img { object-position: 50% 55%; }
+.scene--bed .scene-frame > img { object-position: 50% 25%; }
 
 .scene figcaption {
   margin-top: var(--space-sm);
@@ -334,9 +340,12 @@ html:not(.js) .play-surface { display: none; }
   }
   .places-head { grid-column: 1 / span 9; }
   .places-head h2 { max-width: none; }
-  .scene--fountain .scene-frame { max-height: calc(100svh - 360px); }
-  .scene--spring { margin-top: var(--space-2xl); }
-  .scene--spring .scene-frame { max-height: calc((100svh - 360px) * 0.85); }
+  /* full column width always; on short screens the height cap crops the fountain rather than narrowing it */
+  .scene--fountain .scene-frame { width: 100%; max-height: calc(100svh - 360px); }
+  .scene--fountain .scene-frame > img { object-position: 50% 40%; }
+  /* the stacked pair fills the fountain's height: each frame takes what its row leaves after the caption */
+  .scene--spring, .scene--bed { display: flex; flex-direction: column; min-height: 0; }
+  .scene--spring .scene-frame, .scene--bed .scene-frame { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
 }
 
 /* ---------- narrower screens ---------- */
@@ -347,9 +356,9 @@ html:not(.js) .play-surface { display: none; }
   .opening-text h1, .opening-side { grid-column: 1; }
 
   .places-grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
-  .places-head, .scene--fountain, .scene--spring { grid-column: 1; grid-row: auto; margin-top: 0; }
+  .places-head, .scene--fountain, .scene--spring, .scene--bed { grid-column: 1; grid-row: auto; margin-top: 0; }
   .places-head { margin-bottom: var(--space-md); }
-  .scene--spring { max-width: 30rem; }
+  .scene--spring, .scene--bed { max-width: 30rem; }
 
   .download { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xl); }
   .download-side, .download-body { grid-column: 1; }
