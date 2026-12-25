@@ -1,0 +1,131 @@
+import { PLATFORMS, RELEASES_URL, REPO, latestDownloadUrl, type PlatformId } from "./site";
+
+/** 페이지를 다시 만드는 간격(초). 새 릴리스와 고친 릴리스 노트는 이 시간 안에 페이지에 나타납니다. */
+export const RELEASE_REVALIDATE = 600;
+
+/** 페이지에 보여 줄 릴리스 노트 개수(최근 것부터). */
+const NOTES_LIMIT = 5;
+
+type GitHubAsset = { name: string; size: number; browser_download_url: string };
+type GitHubRelease = {
+  tag_name: string;
+  name: string | null;
+  html_url: string;
+  published_at: string | null;
+  draft: boolean;
+  prerelease: boolean;
+  /** Accept: application/vnd.github.html+json 으로 받으면 GitHub 이 마크다운을 HTML 로 바꿔(정리까지 해서) 줍니다. */
+  body_html?: string;
+  assets: GitHubAsset[];
+};
+
+export type Download = {
+  id: PlatformId;
+  label: string;
+  fileName: string;
+  /**
+   * direct: 파일을 바로 받는 주소, page: 최신 릴리스에 이 파일이 없어 릴리스 페이지로 보냄,
+   * missing: 릴리스가 아직 하나도 없음 (href 없음)
+   */
+  kind: "direct" | "page" | "missing";
+  href: string | null;
+  /** 바이트. 릴리스를 읽지 못했으면 null */
+  size: number | null;
+  howTo: string;
+  firstRun: string;
+  needs: string | null;
+};
+
+export type ReleaseNote = {
+  tag: string;
+  /** 릴리스 제목. 태그와 같거나 비어 있으면 null */
+  title: string | null;
+  publishedAt: string | null;
+  url: string;
+  html: string;
+};
+
+export type ReleaseInfo = {
+  /** ok: 최신 릴리스를 읽음, none: 아직 릴리스가 없음, unknown: 읽지 못함(네트워크, 사용량 제한) */
+  state: "ok" | "none" | "unknown";
+  tag: string | null;
+  publishedAt: string | null;
+  pageUrl: string;
+  downloads: Download[];
+  notes: ReleaseNote[];
+};
+
+async function fetchReleases(): Promise<GitHubRelease[] | null> {
+  const headers: Record<string, string> = {
+    Accept: "application/vnd.github.html+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "snowy-web",
+  };
+  // 선택: Vercel 환경 변수에 GITHUB_TOKEN 을 넣으면 사용량 제한이 넉넉해집니다. 권한은 필요 없습니다.
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO.owner}/${REPO.name}/releases?per_page=20`, {
+      headers,
+      next: { revalidate: RELEASE_REVALIDATE },
+    });
+    if (!res.ok) return null;
+    const list = (await res.json()) as GitHubRelease[];
+    return list.filter((r) => !r.draft);
+  } catch {
+    return null;
+  }
+}
+
+export async function getRelease(): Promise<ReleaseInfo> {
+  const list = await fetchReleases();
+  const state: ReleaseInfo["state"] = list === null ? "unknown" : list.length === 0 ? "none" : "ok";
+
+  // GitHub 의 releases/latest 와 같은 기준: 시험판(pre-release)이 아닌 가장 최근 릴리스.
+  // 시험판만 있으면 가장 최근 시험판을 쓰고, 그때는 latest 주소가 동작하지 않으므로 파일 주소를 그대로 씁니다.
+  const stable = list?.find((r) => !r.prerelease) ?? null;
+  const latest = stable ?? list?.[0] ?? null;
+
+  const downloads = PLATFORMS.map((p): Download => {
+    const base = { id: p.id, label: p.label, fileName: p.fileName, howTo: p.howTo, firstRun: p.firstRun, needs: p.needs };
+    if (state === "ok" && latest) {
+      const asset = latest.assets.find((a) => a.name === p.fileName);
+      if (!asset) return { ...base, kind: "page", href: latest.html_url, size: null };
+      const href = stable ? latestDownloadUrl(p.fileName) : asset.browser_download_url;
+      return { ...base, kind: "direct", href, size: asset.size };
+    }
+    if (state === "none") return { ...base, kind: "missing", href: null, size: null };
+    // 읽지 못했을 때는 파일이 있다고 보고 바로 받는 주소를 씁니다.
+    return { ...base, kind: "direct", href: latestDownloadUrl(p.fileName), size: null };
+  });
+
+  const notes: ReleaseNote[] = (list ?? [])
+    .filter((r) => r.body_html && r.body_html.trim())
+    .slice(0, NOTES_LIMIT)
+    .map((r) => ({
+      tag: r.tag_name,
+      title: r.name && r.name.trim() && r.name.trim() !== r.tag_name ? r.name.trim() : null,
+      publishedAt: r.published_at,
+      url: r.html_url,
+      html: r.body_html!,
+    }));
+
+  return {
+    state,
+    tag: latest?.tag_name ?? null,
+    publishedAt: latest?.published_at ?? null,
+    pageUrl: latest?.html_url ?? RELEASES_URL,
+    downloads,
+    notes,
+  };
+}
+
+export function formatSize(bytes: number) {
+  const mb = bytes / (1024 * 1024);
+  return `${mb >= 100 ? Math.round(mb) : mb.toFixed(1)}\u00a0MB`;
+}
+
+export function formatDate(iso: string) {
+  const d = new Date(iso);
+  return new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Seoul" }).format(d);
+}
