@@ -3,7 +3,7 @@ import { GlideLink } from "@/components/GlideLink";
 import { PlayVideo } from "@/components/PlayVideo";
 import { ScrollSettle } from "@/components/ScrollSettle";
 import { formatDate, formatSize, getRelease, type Download } from "@/lib/release";
-import { PLAY_VIDEO, RELEASES_URL, REPO_URL } from "@/lib/site";
+import { RELEASES_URL, REPO_URL } from "@/lib/site";
 
 import fountain from "@/assets/scenes/fountain.jpg";
 import hotSpring from "@/assets/scenes/hot-spring.jpg";
@@ -75,12 +75,7 @@ export default async function Home() {
 
       <main id="main">
         <section className="opening container" aria-labelledby="title">
-          <PlayVideo
-            webm={PLAY_VIDEO.webm}
-            mp4={PLAY_VIDEO.mp4}
-            poster={PLAY_VIDEO.poster}
-            label="Snowy 플레이 영상: 눈을 굴려 눈사람을 쌓는 장면"
-          />
+          <PlayVideo />
           <div className="opening-text">
             <h1 id="title">눈이 와요</h1>
             <div className="opening-side">

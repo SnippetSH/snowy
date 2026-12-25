@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { TRAILERS } from "@/lib/site";
 import { preload } from "react-dom";
 
 // 코덱까지 적어 두면 AV1 을 못 푸는 브라우저(구형 기기의 Safari 등)가 WebM 을 건너뛰고 MP4 로 갑니다.
@@ -8,20 +9,10 @@ import { preload } from "react-dom";
 const WEBM_TYPE = 'video/webm; codecs="av01.0.08M.10"'; // AV1 Main, level 4.0, 10비트
 const MP4_TYPE = 'video/mp4; codecs="avc1.640028"'; // H.264 High, level 4.0
 
-type Props = {
-  webm: string | null;
-  mp4: string | null;
-  poster: string | null;
-  label: string;
-};
-
-/**
- * 첫 화면의 플레이 영상. 소리 없이 반복하고, 화면을 누르면 멈추거나 다시 재생하고,
- * 화면 밖으로 나가면 멈추고, 움직임 줄이기를 켠 사람에게는 멈춘 채로 보여 줍니다.
- * 자동 재생 속성은 쓰지 않고, 설정을 확인한 뒤에만 재생합니다.
- * 영상이 아직 없으면 같은 크기의 빈 자리만 남깁니다.
- */
-export function PlayVideo({ webm, mp4, poster, label }: Props) {
+export function PlayVideo() {
+  const [index, setIndex] = useState(0);
+  const { file, label } = TRAILERS[index];
+  const src = "/video/" + file;
   const frame = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   // null: 아직 설정을 확인하지 않음
@@ -45,20 +36,18 @@ export function PlayVideo({ webm, mp4, poster, label }: Props) {
     v.muted = true;
     if (seen && !held) v.play().catch(() => {});
     else v.pause();
-  }, [seen, held]);
+  }, [seen, held, index]);
 
   // 첫 화면에서 가장 먼저 보이는 그림이라 포스터를 미리 받아 둡니다.
-  if (poster) preload(poster, { as: "image", fetchPriority: "high" });
-
-  if (!webm && !mp4) {
-    return <div className="play-frame" data-slot="play-video" data-alt={label} aria-hidden="true" />;
-  }
+  preload("/video/play-poster.webp", { as: "image", fetchPriority: "high" });
 
   return (
     <figure ref={frame} className="play-frame" data-slot="play-video">
-      <video ref={video} muted loop playsInline preload="auto" poster={poster ?? undefined} aria-label={label}>
-        {webm && <source src={webm} type={WEBM_TYPE} />}
-        {mp4 && <source src={mp4} type={MP4_TYPE} />}
+      <video key={file} ref={video} muted playsInline preload="metadata"
+        poster={src + "-poster.webp"} aria-label={label}
+        onEnded={() => setIndex((i) => (i + 1) % TRAILERS.length)}>
+        <source src={src + ".webm"} type={WEBM_TYPE} />
+        <source src={src + ".mp4"} type={MP4_TYPE} />
       </video>
       {/* 유튜브처럼 화면 어디를 눌러도 멈추고 다시 재생합니다. 멈춰 있을 때만 가운데에 재생 표시가 뜹니다. */}
       <button
@@ -76,6 +65,14 @@ export function PlayVideo({ webm, mp4, poster, label }: Props) {
           </span>
         )}
       </button>
+      <figcaption className="trailer-picker" aria-label="영상 선택">
+        {TRAILERS.map(({ title, file }, i) => (
+          <button type="button" key={file} data-keep aria-pressed={index === i}
+            onClick={() => { setIndex(i); setHeld(false); }}>
+            {title}
+          </button>
+        ))}
+      </figcaption>
     </figure>
   );
 }

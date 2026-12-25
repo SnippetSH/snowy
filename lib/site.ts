@@ -40,13 +40,8 @@ export function taggedDownloadUrl(tag: string, fileName: string) {
   return `${RELEASES_URL}/download/${path}/${encodeURIComponent(fileName)}`;
 }
 
-/**
- * 첫 화면의 플레이 영상 (6~10초, 소리 없이 반복).
- * public/video/ 에 파일을 넣고 경로를 적으면 영상 자리가 채워집니다. 비워 두면 빈 자리로 둡니다.
- * 예: { webm: "/video/play.webm", mp4: "/video/play.mp4", poster: "/video/play-poster.jpg" }
- */
-export const PLAY_VIDEO: { webm: string | null; mp4: string | null; poster: string | null } = {
-  webm: "/video/play.webm",
-  mp4: "/video/play.mp4",
-  poster: "/video/play-poster.webp",
-};
+/** 첫 화면에서 순서대로 재생하는 무음 영상입니다. */
+export const TRAILERS = [
+  { title: "눈사람 만들기", label: "눈을 굴리고 쌓아 눈사람을 꾸미는 장면", file: "play" },
+  { title: "눈 조각하기", label: "눈을 깎고 덧붙여 강아지와 여우를 만드는 장면", file: "sculpt" },
+] as const;

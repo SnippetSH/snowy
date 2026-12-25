@@ -84,12 +84,37 @@
 
 .play-frame {
   width: 100%;
-  height: clamp(300px, calc(100svh - 390px), 680px);
+  aspect-ratio: 16 / 9;
+  max-width: clamp(760px, calc((100svh - 310px) * 16 / 9), 1240px);
+  margin-inline: auto;
   border-radius: var(--radius-frame);
 }
 
-/* the trailer is 16:9; in the wide frame keep the upper part, so hats on top of snowmen stay in view */
-.play-frame > video { object-position: 50% 30%; }
+
+.trailer-picker {
+  position: absolute;
+  bottom: clamp(8px, 1.5vw, 20px);
+  left: clamp(8px, 1.5vw, 20px);
+  z-index: calc(var(--z-raised) + 1);
+  display: flex;
+  padding: 3px;
+  background: rgb(17 34 53 / 78%);
+  border-radius: 99px;
+}
+.trailer-picker button {
+  min-height: 36px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: clamp(13px, 1.2vw, 16px);
+  color: white;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.trailer-picker button[aria-pressed="true"] { color: var(--color-ink); background: var(--color-paper); }
+.trailer-picker button:focus-visible { outline: 3px solid var(--color-focus); }
+html:not(.js) .trailer-picker { display: none; }
 
 .play-surface {
   position: absolute;
@@ -351,7 +376,19 @@ html:not(.js) .play-surface { display: none; }
 /* ---------- narrower screens ---------- */
 
 @media (max-width: 60rem) {
-  .play-frame { height: auto; aspect-ratio: 16 / 9; }
+  .play-frame { overflow: visible; margin-bottom: 54px; }
+  .play-frame > video { border-radius: inherit; }
+  .play-frame .trailer-picker {
+    top: calc(100% + 10px);
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: var(--color-paper-3);
+  }
+  .trailer-picker button { color: var(--color-ink); }
+  .trailer-picker button[aria-pressed="true"] { color: var(--color-paper); background: var(--color-ink); }
+  .play-frame + .opening-text { margin-top: 80px; }
   .opening-text { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); margin-top: var(--space-2xl); }
   .opening-text h1, .opening-side { grid-column: 1; }
 
