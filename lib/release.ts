@@ -1,4 +1,4 @@
-import { PLATFORMS, RELEASES_URL, REPO, latestDownloadUrl, type PlatformId } from "./site";
+import { PLATFORMS, RELEASES_URL, REPO, latestDownloadUrl, taggedDownloadUrl, type PlatformId } from "./site";
 
 /** 페이지를 다시 만드는 간격(초). 새 릴리스와 고친 릴리스 노트는 이 시간 안에 페이지에 나타납니다. */
 export const RELEASE_REVALIDATE = 600;
@@ -43,6 +43,7 @@ export type ReleaseNote = {
   publishedAt: string | null;
   url: string;
   html: string;
+  prerelease: boolean;
 };
 
 export type ReleaseInfo = {
@@ -50,6 +51,8 @@ export type ReleaseInfo = {
   state: "ok" | "none" | "unknown";
   tag: string | null;
   publishedAt: string | null;
+  /** 가장 최근 릴리스가 시험판(pre-release)인지 */
+  prerelease: boolean;
   pageUrl: string;
   downloads: Download[];
   notes: ReleaseNote[];
@@ -71,7 +74,9 @@ async function fetchReleases(): Promise<GitHubRelease[] | null> {
     });
     if (!res.ok) return null;
     const list = (await res.json()) as GitHubRelease[];
-    return list.filter((r) => !r.draft);
+    // 올린 날 기준 최근 것부터. 시험판(pre-release)도 똑같이 다룹니다.
+    const time = (r: GitHubRelease) => (r.published_at ? Date.parse(r.published_at) : 0);
+    return list.filter((r) => !r.draft).sort((a, b) => time(b) - time(a));
   } catch {
     return null;
   }
@@ -81,22 +86,21 @@ export async function getRelease(): Promise<ReleaseInfo> {
   const list = await fetchReleases();
   const state: ReleaseInfo["state"] = list === null ? "unknown" : list.length === 0 ? "none" : "ok";
 
-  // GitHub 의 releases/latest 와 같은 기준: 시험판(pre-release)이 아닌 가장 최근 릴리스.
-  // 시험판만 있으면 가장 최근 시험판을 쓰고, 그때는 latest 주소가 동작하지 않으므로 파일 주소를 그대로 씁니다.
-  const stable = list?.find((r) => !r.prerelease) ?? null;
-  const latest = stable ?? list?.[0] ?? null;
+  // 시험판(pre-release)을 포함해 가장 최근에 올린 릴리스.
+  const latest = list?.[0] ?? null;
 
   const downloads = PLATFORMS.map((p): Download => {
     const base = { id: p.id, label: p.label, fileName: p.fileName, howTo: p.howTo, firstRun: p.firstRun, needs: p.needs };
     if (state === "ok" && latest) {
       const asset = latest.assets.find((a) => a.name === p.fileName);
       if (!asset) return { ...base, kind: "page", href: latest.html_url, size: null };
-      const href = stable ? latestDownloadUrl(p.fileName) : asset.browser_download_url;
+      // GitHub 의 releases/latest 주소는 시험판을 건너뛰므로, 시험판이면 그 버전의 태그로 파일 이름을 가리킵니다.
+      const href = latest.prerelease ? taggedDownloadUrl(latest.tag_name, p.fileName) : latestDownloadUrl(p.fileName);
       return { ...base, kind: "direct", href, size: asset.size };
     }
     if (state === "none") return { ...base, kind: "missing", href: null, size: null };
-    // 읽지 못했을 때는 파일이 있다고 보고 바로 받는 주소를 씁니다.
-    return { ...base, kind: "direct", href: latestDownloadUrl(p.fileName), size: null };
+    // 읽지 못했을 때는 최신 버전이 시험판인지 알 수 없으니 릴리스 목록으로 보냅니다.
+    return { ...base, kind: "page", href: RELEASES_URL, size: null };
   });
 
   const notes: ReleaseNote[] = (list ?? [])
@@ -108,12 +112,14 @@ export async function getRelease(): Promise<ReleaseInfo> {
       publishedAt: r.published_at,
       url: r.html_url,
       html: r.body_html!,
+      prerelease: r.prerelease,
     }));
 
   return {
     state,
     tag: latest?.tag_name ?? null,
     publishedAt: latest?.published_at ?? null,
+    prerelease: latest?.prerelease ?? false,
     pageUrl: latest?.html_url ?? RELEASES_URL,
     downloads,
     notes,

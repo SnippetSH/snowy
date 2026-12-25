@@ -2,16 +2,16 @@
 
 ![마당에 세운 큰 눈사람과 작은 눈사람](assets/scenes/yard.jpg)
 
-계속 눈이 내리는 마당에서 눈을 굴려 혼자 눈사람을 만드는 1인칭 게임입니다. Godot로 만들었습니다.
+계속 눈이 내리는 마당에서 눈을 굴려 혼자 눈사람을 만드는 1인칭 게임.
 
 ## 다운로드
 
-| 운영체제 | 파일 | 바로 받기 |
-|---|---|---|
-| Windows | `Snowy.tar.gz` | [최신 버전 받기](https://github.com/SnippetSH/snowy/releases/latest/download/Snowy.tar.gz) |
-| macOS (Apple 실리콘, Intel) | `Snowy_mac.zip` | [최신 버전 받기](https://github.com/SnippetSH/snowy/releases/latest/download/Snowy_mac.zip) |
+[Releases](https://github.com/SnippetSH/snowy/releases)의 맨 위 버전에서 운영체제에 맞는 파일을 받습니다.
 
-지난 버전은 [Releases](https://github.com/SnippetSH/snowy/releases)에 있습니다.
+| 운영체제 | 파일 |
+|---|---|
+| Windows | `Snowy.tar.gz` |
+| macOS (Apple 실리콘, Intel) | `Snowy_mac.zip` |
 
 - **Windows**: 압축을 풀고 `Snowy.exe`를 엽니다. Vulkan을 지원하는 그래픽카드가 필요합니다. "Windows의 PC 보호" 창이 뜨면 "추가 정보"를 누른 뒤 "실행"을 누릅니다.
 - **macOS**: 압축을 풀고 `Snowy.app`을 엽니다. 열리지 않으면 시스템 설정의 "개인정보 보호 및 보안"에서 "그래도 열기"를 누릅니다.
@@ -35,7 +35,7 @@
 ## 마당에서 알아 두면 좋은 것
 
 - 눈덩이는 지나간 자리의 눈을 실제로 걷어낸 만큼 커집니다. 이미 굴린 자리에서는 커지지 않고, 내리는 눈이 자국을 조금씩 메웁니다.
-- 맵은 시드로 만들어지는 지름 400m의 원입니다. 구조물 25종 가운데 16개가 맵마다 놓입니다.
+- 맵은 시드로 만들어지는 지름 400m의 원입니다. 구조물 25종 가운데 일부가 랜덤으로 맵마다 놓입니다.
 - 하루는 17분(낮 12분, 밤 5분)이고, 날씨는 맑음, 싸락눈, 함박눈, 눈보라가 몇 분마다 바뀝니다.
 - 꾸미기 아이템은 맵 곳곳에 숨겨져 있고 반짝임으로 찾습니다. 집 근처에는 첫 눈사람을 꾸밀 만큼 있고, 모자는 멀리 나가야 있습니다.
 - 따뜻한 코코아를 마시면 15초 동안 덜 지칩니다.
@@ -53,44 +53,11 @@
 
 ### 내려받기 링크가 동작하는 방식
 
-버튼은 `https://github.com/SnippetSH/snowy/releases/latest/download/<파일 이름>`으로 연결됩니다. GitHub이 가장 최근 릴리스의 같은 이름 파일로 보내 주므로, 새 버전을 올릴 때 파일 이름만 같으면 페이지를 고칠 필요가 없습니다.
+사이트는 시험판(pre-release)을 포함해 가장 최근에 올린 릴리스를 최신 버전으로 봅니다. 버튼은 그 릴리스의 같은 이름 파일로 연결됩니다.
 
-페이지는 서버에서 GitHub API로 릴리스 목록을 10분마다 다시 읽어 버전 이름, 올린 날, 파일 크기를 보여 줍니다. 릴리스가 아직 없으면 버튼은 "준비 중"으로 바뀌고, API를 읽지 못하면 파일 이름으로 바로 연결합니다.
+- 정식 릴리스: `https://github.com/SnippetSH/snowy/releases/latest/download/<파일 이름>`
+- 시험판: `https://github.com/SnippetSH/snowy/releases/download/<태그>/<파일 이름>` (GitHub의 `latest` 주소는 시험판을 건너뛰기 때문)
 
-### 새 버전 올리기
+새 버전을 올릴 때 파일 이름만 같으면 페이지를 고칠 필요가 없습니다.
 
-게임 프로젝트의 `build.bat`과 맥 내보내기로 만든 두 파일을 그대로 올립니다.
-
-```sh
-gh release create v0.3.0-alpha Snowy.tar.gz Snowy_mac.zip -R SnippetSH/snowy --title "0.3.0-alpha" --notes "..."
-```
-
-파일 이름이 바뀌면 `lib/site.ts`의 `PLATFORMS`에서 `fileName`을 같이 바꿉니다.
-
-릴리스를 시험판(pre-release)으로 올리면 GitHub의 `releases/latest` 주소가 그 릴리스를 가리키지 않습니다. 버전 이름에 alpha가 붙어도 시험판 표시는 하지 않는 편이 좋습니다. 시험판만 있을 때 사이트 버튼은 그 릴리스의 파일로 바로 연결되지만, 이 README의 링크는 동작하지 않습니다.
-
-### 릴리스 노트
-
-릴리스를 올릴 때 GitHub에 적은 노트(마크다운)가 사이트의 다운로드 영역 아래 "릴리스 노트"에 버전별로 접힌 채 나타납니다. 최근 5개까지 보이고, 노트를 비워 둔 릴리스는 빠집니다. GitHub이 마크다운을 HTML로 바꿔 주는 것을 그대로 쓰므로 목록, 소제목, 코드 블록, 링크, 이미지가 모두 됩니다. 릴리스 노트를 나중에 고쳐도 10분 안에 사이트에 반영됩니다.
-
-### 플레이 영상 넣기
-
-첫 화면의 영상 자리는 영상이 생길 때까지 비워 둡니다. 6~10초, 소리 없는 영상을 `public/video/`에 넣고 `lib/site.ts`의 `PLAY_VIDEO`에 경로를 적으면 채워집니다. WebM(AV1 또는 VP9)과 MP4(H.264)를 함께 두고, 10초에 2MB 안쪽이 적당합니다. 영상에는 멈춤 버튼이 붙고, 화면 밖으로 나가거나 움직임 줄이기를 켠 사람에게는 멈춰 있습니다.
-
-### 로컬에서 보기
-
-```sh
-npm install
-npm run dev
-```
-
-http://localhost:3000 에서 열립니다. Node 20.9 이상이 필요합니다.
-
-### Vercel에 올리기
-
-저장소를 Vercel 프로젝트로 가져오면 설정 없이 빌드됩니다. 환경 변수는 모두 선택입니다.
-
-| 이름 | 쓰임 |
-|---|---|
-| `GITHUB_TOKEN` | GitHub API 사용량 제한을 넉넉하게 합니다. 권한 없는 토큰이면 됩니다. |
-| `SITE_URL` | 커스텀 도메인을 붙였을 때 링크 미리보기 이미지의 주소 기준. 예: `https://snowy.example.com` |
+페이지는 서버에서 GitHub API로 릴리스 목록을 10분마다 다시 읽어 버전 이름, 올린 날, 파일 크기를 보여 줍니다. 릴리스가 아직 없으면 버튼은 "준비 중"으로 바뀌고, API를 읽지 못하면 릴리스 목록 페이지로 연결합니다. 시험판이면 버전 줄과 릴리스 노트에 "시험판"이라고 표시합니다.

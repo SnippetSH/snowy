@@ -29,9 +29,15 @@ export const PLATFORMS = [
 
 export type PlatformId = (typeof PLATFORMS)[number]["id"];
 
-/** 바로 다운로드하는 주소. GitHub 이 가장 최근 릴리스의 같은 이름 파일로 보내 줍니다. */
+/** 바로 다운로드하는 주소. GitHub 이 시험판이 아닌 가장 최근 릴리스의 같은 이름 파일로 보내 줍니다. */
 export function latestDownloadUrl(fileName: string) {
   return `${RELEASES_URL}/latest/download/${encodeURIComponent(fileName)}`;
+}
+
+/** 특정 버전(태그)의 같은 이름 파일. 시험판(pre-release)은 latest 주소로 닿지 않아서 이 주소를 씁니다. */
+export function taggedDownloadUrl(tag: string, fileName: string) {
+  const path = tag.split("/").map(encodeURIComponent).join("/");
+  return `${RELEASES_URL}/download/${path}/${encodeURIComponent(fileName)}`;
 }
 
 /**

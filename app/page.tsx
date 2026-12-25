@@ -165,6 +165,7 @@ export default async function Home() {
                   <summary>
                     <span className="note-tag num">{n.tag}</span>
                     {n.title && <span className="note-name">{n.title}</span>}
+                    {n.prerelease && <span className="note-date">시험판</span>}
                     {n.publishedAt && (
                       <time className="note-date" dateTime={n.publishedAt}>
                         {formatDate(n.publishedAt)}
@@ -205,11 +206,11 @@ export default async function Home() {
               {release.state === "ok" && release.tag && (
                 <>
                   {release.publishedAt ? `${formatDate(release.publishedAt)}에 올린 ` : ""}
-                  <span className="num">{release.tag}</span> 버전이에요.{" "}
+                  <span className="num">{release.tag}</span> {release.prerelease ? "시험판" : "버전"}이에요.{" "}
                 </>
               )}
               {release.state === "none" && <>아직 올라온 버전이 없어요. 첫 버전이 올라오면 이 자리에서 바로 받을 수 있어요.</>}
-              {release.state === "unknown" && <>지금은 버전 정보를 불러오지 못했어요. 버튼은 가장 최근 파일로 바로 이어져요. </>}
+              {release.state === "unknown" && <>지금은 버전 정보를 불러오지 못했어요. 버튼은 릴리스 목록으로 이어져요. </>}
               {release.state !== "none" && <a href={RELEASES_URL}>지난 버전 보기</a>}
             </p>
 
