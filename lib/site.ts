@@ -46,7 +46,7 @@ export function taggedDownloadUrl(tag: string, fileName: string) {
  * 예: { webm: "/video/play.webm", mp4: "/video/play.mp4", poster: "/video/play-poster.jpg" }
  */
 export const PLAY_VIDEO: { webm: string | null; mp4: string | null; poster: string | null } = {
-  webm: null,
-  mp4: null,
-  poster: null,
+  webm: "/video/play.webm",
+  mp4: "/video/play.mp4",
+  poster: "/video/play-poster.webp",
 };

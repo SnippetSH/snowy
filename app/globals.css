@@ -1,13 +1,12 @@
 /* Hallmark · shape: a snowfield in daylight, lit then shaded then lit, with toolbar props set down on it · genre: playful · theme: custom · job: try · idea: "the page is the game's own snow by day: lit snow and its blue shadow are the only grounds, and items from the in-game toolbar lie on it like things set down while building" · vibe: "quiet daylight snow, one carrot, pencilled notes"
- * paper: oklch(95.5% 0.010 258) · accent: oklch(72% 0.175 50) · display: Nanum Pen Script · body: Gowun Dodum · hero: the play video across the container at the screen's remaining height, the handwritten line and two downloads under it · nav: the wordmark and one download link, no rule · footer: one row, twig and wordmark, a line, two links · imagery: screenshots 3 (owner's captures, data-kind product), toolbar props 2 cut from capture 1 · copy: owner-edited (head, buttons, footer line) · signature: the game's own coal pieces and twig set down beside the last screen and the footer
+ * paper: oklch(95.5% 0.010 258) · accent: oklch(72% 0.175 50) · display: Nanum Pen Script · body: Gowun Dodum · hero: the play video across the container at the screen's remaining height, the handwritten line and two downloads under it · nav: the wordmark and one download link, no rule · footer: one row, twig and wordmark, a line, two links · imagery: the owner's 20 s trailer (silent loop, AV1 and H.264), screenshots 3 (owner's captures, data-kind product), toolbar props 2 cut from capture 1 · copy: owner-edited (head, buttons, footer line) · signature: the game's own coal pieces and twig set down beside the last screen and the footer
  * axes: light/handwritten/warm · posture: committed, the shade band carries the middle of the page · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, the hero's empty video frame outweighs the line under it until footage lands; kept the line at display size so the first screen still reads */
-/* Hallmark · waive 81 · data-slot play-video shows only its shade wash · the owner asked for the play video's place to stay empty until the footage is recorded */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, the hero video is the owner's 20 s trailer rather than a 6 to 10 s loop; kept whole as the owner cut it, silent, with a pause control */
 /* Hallmark · dismissed 77 · the owner fixed the page as play video, one line, play scenes, download, so three sections and the footer are the whole page */
 /* Hallmark · answered F4 · the Windows download is one action offered in the hero and again at the close, so it keeps the filled style both times */
 /* Hallmark · answered F-synthesis · release notes keep the browser's bold for <strong>: Gowun Dodum ships one weight and the owner's markdown emphasis must survive */
 /* Hallmark · hero-review: folded into the finish review, the page was built in one pass */
-/* Hallmark · finish-review: subagent (gemini-helium, high) · fix · 6 findings · 6 resolved · gap: the play video, absent until the owner records it */
+/* Hallmark · finish-review: subagent (gemini-helium, high) · fix · 6 findings · 6 resolved · gap: none */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -89,25 +88,37 @@
   border-radius: var(--radius-frame);
 }
 
-.play-toggle {
+/* the trailer is 16:9; in the wide frame keep the upper part, so hats on top of snowmen stay in view */
+.play-frame > video { object-position: 50% 30%; }
+
+.play-surface {
   position: absolute;
-  right: var(--space-md);
-  bottom: var(--space-md);
+  inset: 0;
   z-index: var(--z-raised);
-  min-height: 44px;
-  padding: 0 var(--space-md);
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
   border: 0;
-  border-radius: var(--radius-control);
-  background: var(--color-ink);
+  border-radius: inherit;
+  background: transparent;
   color: var(--color-paper);
-  font-size: var(--text-sm);
   cursor: pointer;
-  transition: background-color var(--dur-short) var(--ease-out);
 }
-.play-toggle:hover { background: var(--color-ink-2); }
-.play-toggle:active { background: var(--color-ink); }
-.play-toggle:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 2px; }
-html:not(.js) .play-toggle { display: none; }
+.play-surface:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
+.play-mark {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding-left: var(--space-2xs);
+  border-radius: var(--radius-control);
+  background: color-mix(in oklab, var(--color-ink) 72%, transparent);
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.play-surface:hover .play-mark { background: color-mix(in oklab, var(--color-ink) 84%, transparent); }
+.play-surface:active .play-mark { transform: scale(0.96); }
+html:not(.js) .play-surface { display: none; }
 
 .opening-text {
   position: relative;
