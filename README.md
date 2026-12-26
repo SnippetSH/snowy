@@ -14,7 +14,7 @@
 
 | 운영체제 | 파일 |
 |---|---|
-| Windows | `Snowy.tar.gz` |
+| Windows | `Snowy.zip` (0.4.1까지는 `Snowy.tar.gz`) |
 | macOS (Apple 실리콘, Intel) | `Snowy_mac.zip` |
 
 - **Windows**: 압축을 풀고 `Snowy.exe`를 엽니다. Vulkan을 지원하는 그래픽카드가 필요합니다. "Windows의 PC 보호" 창이 뜨면 "추가 정보"를 누른 뒤 "실행"을 누릅니다.

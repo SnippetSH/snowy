@@ -7,17 +7,18 @@ export const REPO = { owner: "SnippetSH", name: "snowy" } as const;
 export const REPO_URL = `https://github.com/${REPO.owner}/${REPO.name}`;
 export const RELEASES_URL = `${REPO_URL}/releases`;
 
-/** 릴리스에 올리는 파일. 이름은 snowman 프로젝트의 build.bat 이 만드는 이름과 같아야 합니다. */
+/** 릴리스에 올리는 파일. 이름은 snowman 프로젝트의 build.bat 이 만드는 이름과 같아야 합니다.
+ * 여러 개면 앞의 것부터 찾습니다. Windows 는 0.4.1 까지 Snowy.tar.gz 였고 그다음부터 Snowy.zip 입니다. */
 export const PLATFORMS = [
   {
     id: "windows",
     label: "Windows",
-    fileName: "Snowy.tar.gz",
+    fileNames: ["Snowy.zip", "Snowy.tar.gz"],
   },
   {
     id: "mac",
     label: "macOS",
-    fileName: "Snowy_mac.zip",
+    fileNames: ["Snowy_mac.zip"],
   },
 ] as const;
 

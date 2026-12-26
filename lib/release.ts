@@ -92,13 +92,13 @@ export async function getRelease(lang: Lang): Promise<ReleaseInfo> {
   const latest = list?.[0] ?? null;
 
   const downloads = PLATFORMS.map((p): Download => {
-    const base = { id: p.id, label: p.label, fileName: p.fileName };
+    const base = { id: p.id, label: p.label, fileName: p.fileNames[0] as string };
     if (state === "ok" && latest) {
-      const asset = latest.assets.find((a) => a.name === p.fileName);
+      const asset = p.fileNames.map((name) => latest.assets.find((a) => a.name === name)).find((a) => a !== undefined);
       if (!asset) return { ...base, kind: "page", href: latest.html_url, size: null };
       // GitHub 의 releases/latest 주소는 시험판을 건너뛰므로, 시험판이면 그 버전의 태그로 파일 이름을 가리킵니다.
-      const href = latest.prerelease ? taggedDownloadUrl(latest.tag_name, p.fileName) : latestDownloadUrl(p.fileName);
-      return { ...base, kind: "direct", href, size: asset.size };
+      const href = latest.prerelease ? taggedDownloadUrl(latest.tag_name, asset.name) : latestDownloadUrl(asset.name);
+      return { ...base, fileName: asset.name, kind: "direct", href, size: asset.size };
     }
     if (state === "none") return { ...base, kind: "missing", href: null, size: null };
     // 읽지 못했을 때는 최신 버전이 시험판인지 알 수 없으니 릴리스 목록으로 보냅니다.
