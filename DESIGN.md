@@ -207,6 +207,9 @@ Soft pills, one filled, one outlined.
 ### Links
 Inherit colour with a 1px underline at 0.2em offset. Masthead and secondary links sit in Soft Ink with a 40% underline; hover turns the text to Shadow Ink and the underline to carrot.
 
+### Language switch
+A small pill at the right end of the masthead, after the download link: "EN" and "KO" on Snow Bank, the current language filled with Shadow Ink and set in Lit Snow, the other in Soft Ink with a Packed Snow wash on hover. It is the trailer picker's shape in the page's own light. Each half is 44 by 36px and a plain link (`aria-current` on the current one): Korean lives at `/`, English at `/en`, so it works without scripts and each language can be shared by its address. Both pages share one layout (`components/HomePage.tsx`) and differ only in copy (`lib/copy.tsx`).
+
 ### Play-video frame (signature)
 A 6px-rounded frame across the container holding the owner's 20 s trailer, re-encoded to 1600x900 at 30fps as AV1 WebM with an H.264 MP4 fallback (each `<source>` names its codec, so browsers without AV1 take the MP4) and a first-frame poster; `object-position: 50% 30%` keeps hats in view in the wide frame. It is muted and looping and plays only when visible and when reduced motion is off. The whole frame is one button that pauses and resumes it (labelled "영상 멈춤" / "영상 재생"); while paused a 72px round ink play mark sits in the centre. The button is hidden when scripts do not run. With no footage the frame is an empty Snow in Shadow wash.
 
@@ -237,7 +240,7 @@ One row: twig prop and small wordmark, "Made with Godot" (marked `lang="en"`) in
 - **Do** set props cut from the game sparingly beside handwritten text, rotated a few degrees, decorative and hidden from assistive tech.
 - **Do** use only the owner's captures as pictures, in 6px-rounded frames.
 - **Do** move the page only with the in-page glide (380 to 650ms, cubic in-out) and the scroll settle (220ms, cubic out, within 72px), always off or instant under reduced motion and stopped by wheel, touch or keys.
-- **Do** write copy in the game's soft 해요체 and state only true facts from the game.
+- **Do** write Korean copy in the game's soft 해요체 and English copy just as plain and quiet, change both together, and state only true facts from the game.
 
 ### Don't:
 - **Don't** use a sky-blue gradient, emoji, glassmorphism, glow, or promotional slogans.

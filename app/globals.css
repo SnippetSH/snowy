@@ -1,5 +1,5 @@
 /* Hallmark · shape: a snowfield in daylight, lit then shaded then lit, with toolbar props set down on it · genre: playful · theme: custom · job: try · idea: "the page is the game's own snow by day: lit snow and its blue shadow are the only grounds, and items from the in-game toolbar lie on it like things set down while building" · vibe: "quiet daylight snow, one carrot, pencilled notes"
- * paper: oklch(95.5% 0.010 258) · accent: oklch(72% 0.175 50) · display: Nanum Pen Script · body: Gowun Dodum · hero: the play video across the container at the screen's remaining height, the handwritten line and two downloads under it · nav: the wordmark and one download link, no rule · footer: one row, twig and wordmark, a line, two links · imagery: the owner's 20 s trailer (silent loop, AV1 and H.264), screenshots 4 (owner's captures, data-kind product), toolbar props 2 cut from capture 1 · copy: owner-edited (head, buttons, footer line) · signature: the game's own coal pieces and twig set down beside the last screen and the footer
+ * paper: oklch(95.5% 0.010 258) · accent: oklch(72% 0.175 50) · display: Nanum Pen Script · body: Gowun Dodum · hero: the play video across the container at the screen's remaining height, the handwritten line and two downloads under it · nav: the wordmark, one download link and the EN / KO pill, no rule · footer: one row, twig and wordmark, a line, two links · imagery: the owner's 20 s trailer (silent loop, AV1 and H.264), screenshots 4 (owner's captures, data-kind product), toolbar props 2 cut from capture 1 · copy: owner-edited (head, buttons, footer line) · signature: the game's own coal pieces and twig set down beside the last screen and the footer
  * axes: light/handwritten/warm · posture: committed, the shade band carries the middle of the page · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, the hero video is the owner's 20 s trailer rather than a 6 to 10 s loop; kept whole as the owner cut it, silent, with a pause control */
 /* Hallmark · dismissed 77 · the owner fixed the page as play video, one line, play scenes, download, so three sections and the footer are the whole page */
@@ -47,6 +47,31 @@
 }
 .masthead-link:hover { color: var(--color-ink); text-decoration-color: var(--color-accent); }
 .masthead-link:active { color: var(--color-ink); }
+.masthead-side { display: flex; align-items: baseline; gap: var(--space-lg); }
+
+/* EN / KO, the trailer picker's pill in the page's own light */
+.lang-switch {
+  display: flex;
+  margin-block: calc(-1 * var(--space-2xs)); /* the pill is taller than the wordmark; keep the masthead's height */
+  padding: 3px;
+  background: var(--color-paper-3);
+  border-radius: var(--radius-control);
+}
+.lang-switch a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 36px;
+  font-size: var(--text-sm);
+  line-height: 1;
+  color: var(--color-ink-2);
+  text-decoration: none;
+  border-radius: inherit;
+  transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.lang-switch a:hover { color: var(--color-ink); background: var(--color-paper-2); }
+.lang-switch a:active { color: var(--color-ink); }
+.lang-switch a[aria-current] { color: var(--color-paper); background: var(--color-ink); }
 .wordmark:focus-visible, .masthead-link:focus-visible { border-radius: var(--space-2xs); }
 
 /* ---------- controls ---------- */
@@ -175,6 +200,9 @@ html:not(.js) .play-surface { display: none; }
   color: var(--color-ink-2);
 }
 
+/* Latin letters are narrower than Hangul, so the same sentence needs more of them per line */
+:lang(en) > body .lede { max-width: 40ch; }
+
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 
 /* ---------- props cut from the toolbar ---------- */
@@ -213,6 +241,7 @@ html:not(.js) .play-surface { display: none; }
 
 .places-head { grid-column: 1 / span 7; grid-row: 1; align-self: end; }
 .places-head h2 { font-size: var(--text-section); line-height: 1.02; max-width: 14ch; }
+:lang(en) > body .places-head h2 { max-width: 20ch; }
 .places-lede { margin-top: var(--space-md); font-size: var(--text-lead); }
 
 /* the fountain large on the left; the hot spring and the warm room stacked beside it, together as tall as the fountain */
@@ -266,9 +295,10 @@ html:not(.js) .play-surface { display: none; }
 /* release notes from GitHub, one disclosure per release */
 .notes { margin-top: var(--space-2xl); }
 .notes-title { font-size: var(--text-2xl); line-height: 1.1; color: var(--color-ink); }
+.notes-language { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
 .note { border-top: var(--rule-hair) solid var(--color-rule); }
 .note:last-of-type { border-bottom: var(--rule-hair) solid var(--color-rule); }
-.notes-title + .note { margin-top: var(--space-md); }
+:is(.notes-title, .notes-language) + .note { margin-top: var(--space-md); }
 .note summary {
   display: list-item;
   padding-block: var(--space-sm);
@@ -280,7 +310,7 @@ html:not(.js) .play-surface { display: none; }
 .note summary:active { color: var(--color-ink); }
 .note-tag { margin-left: var(--space-2xs); }
 .note-name { margin-left: var(--space-sm); color: var(--color-ink-2); }
-.note-date { margin-left: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.note-date { margin-left: var(--space-sm); white-space: nowrap; font-size: var(--text-sm); color: var(--color-muted); }
 .note-body { max-width: 62ch; padding-bottom: var(--space-sm); font-size: var(--text-md); line-height: 1.65; color: var(--color-ink-2); }
 .note-body > * + * { margin-top: var(--space-sm); }
 .note-body h1, .note-body h2, .note-body h3, .note-body h4 { margin-top: var(--space-lg); font-family: var(--font-body); font-size: var(--text-lg); line-height: 1.4; color: var(--color-ink); }
@@ -335,6 +365,7 @@ html:not(.js) .play-surface { display: none; }
 }
 .first-run summary:hover { color: var(--color-ink); }
 .first-run summary:active { color: var(--color-ink); }
+.first-run strong { color: var(--color-ink); }
 .first-run p { max-width: 42ch; margin-top: var(--space-xs); line-height: 1.55; }
 
 /* ---------- footer ---------- */
@@ -364,7 +395,7 @@ html:not(.js) .play-surface { display: none; }
     padding-block: var(--space-2xl);
   }
   .places-head { grid-column: 1 / span 9; }
-  .places-head h2 { max-width: none; }
+  .places-head h2, :lang(en) > body .places-head h2 { max-width: none; }
   /* full column width always; on short screens the height cap crops the fountain rather than narrowing it */
   .scene--fountain .scene-frame { width: 100%; max-height: calc(100svh - 360px); }
   .scene--fountain .scene-frame > img { object-position: 50% 40%; }

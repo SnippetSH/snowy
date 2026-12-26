@@ -1,5 +1,5 @@
 /**
- * 페이지가 쓰는 고정값. 릴리스 파일 이름이나 영상이 바뀌면 여기만 고치면 됩니다.
+ * 페이지가 쓰는 고정값. 릴리스 파일 이름이나 영상이 바뀌면 여기만 고치면 됩니다. 문구는 lib/copy.tsx 에 있습니다.
  */
 
 export const REPO = { owner: "SnippetSH", name: "snowy" } as const;
@@ -13,17 +13,11 @@ export const PLATFORMS = [
     id: "windows",
     label: "Windows",
     fileName: "Snowy.tar.gz",
-    howTo: "압축을 풀고 Snowy.exe를 열어요.",
-    firstRun: "‘Windows의 PC 보호’ 창이 뜨면 ‘추가 정보’를 누른 뒤 ‘실행’을 눌러요.",
-    needs: "Vulkan을 지원하는 그래픽카드가 필요해요.",
   },
   {
     id: "mac",
     label: "macOS",
     fileName: "Snowy_mac.zip",
-    howTo: "압축을 풀고 Snowy.app을 열어요. Apple 실리콘과 Intel Mac 모두 돼요.",
-    firstRun: "열리지 않으면 시스템 설정의 ‘개인정보 보호 및 보안’에서 ‘그래도 열기’를 눌러요.",
-    needs: null,
   },
 ] as const;
 
@@ -40,8 +34,7 @@ export function taggedDownloadUrl(tag: string, fileName: string) {
   return `${RELEASES_URL}/download/${path}/${encodeURIComponent(fileName)}`;
 }
 
-/** 첫 화면에서 순서대로 재생하는 무음 영상입니다. */
-export const TRAILERS = [
-  { title: "눈사람 만들기", label: "눈을 굴리고 쌓아 눈사람을 꾸미는 장면", file: "play" },
-  { title: "눈 조각하기", label: "눈을 깎고 덧붙여 강아지와 여우를 만드는 장면", file: "sculpt" },
-] as const;
+/** 첫 화면에서 순서대로 재생하는 무음 영상입니다. public/video 의 파일 이름이고, 제목은 lib/copy.tsx 에 있습니다. */
+export const TRAILERS = ["play", "sculpt"] as const;
+
+export type TrailerId = (typeof TRAILERS)[number];

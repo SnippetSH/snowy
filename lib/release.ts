@@ -1,3 +1,5 @@
+import type { Lang } from "./copy";
+import { pickNote } from "./notes";
 import { PLATFORMS, RELEASES_URL, REPO, latestDownloadUrl, taggedDownloadUrl, type PlatformId } from "./site";
 
 /** 페이지를 다시 만드는 간격(초). 새 릴리스와 고친 릴리스 노트는 이 시간 안에 페이지에 나타납니다. */
@@ -31,9 +33,6 @@ export type Download = {
   href: string | null;
   /** 바이트. 릴리스를 읽지 못했으면 null */
   size: number | null;
-  howTo: string;
-  firstRun: string;
-  needs: string | null;
 };
 
 export type ReleaseNote = {
@@ -43,6 +42,8 @@ export type ReleaseNote = {
   publishedAt: string | null;
   url: string;
   html: string;
+  /** html 이 쓰인 언어. 영어 부분이 없는 노트는 영어 페이지에서도 ko */
+  lang: Lang;
   prerelease: boolean;
 };
 
@@ -82,7 +83,8 @@ async function fetchReleases(): Promise<GitHubRelease[] | null> {
   }
 }
 
-export async function getRelease(): Promise<ReleaseInfo> {
+/** lang: 릴리스 노트에서 보여 줄 언어 */
+export async function getRelease(lang: Lang): Promise<ReleaseInfo> {
   const list = await fetchReleases();
   const state: ReleaseInfo["state"] = list === null ? "unknown" : list.length === 0 ? "none" : "ok";
 
@@ -90,7 +92,7 @@ export async function getRelease(): Promise<ReleaseInfo> {
   const latest = list?.[0] ?? null;
 
   const downloads = PLATFORMS.map((p): Download => {
-    const base = { id: p.id, label: p.label, fileName: p.fileName, howTo: p.howTo, firstRun: p.firstRun, needs: p.needs };
+    const base = { id: p.id, label: p.label, fileName: p.fileName };
     if (state === "ok" && latest) {
       const asset = latest.assets.find((a) => a.name === p.fileName);
       if (!asset) return { ...base, kind: "page", href: latest.html_url, size: null };
@@ -111,7 +113,7 @@ export async function getRelease(): Promise<ReleaseInfo> {
       title: r.name && r.name.trim() && r.name.trim() !== r.tag_name ? r.name.trim() : null,
       publishedAt: r.published_at,
       url: r.html_url,
-      html: r.body_html!,
+      ...pickNote(r.body_html!, lang),
       prerelease: r.prerelease,
     }));
 
@@ -131,7 +133,7 @@ export function formatSize(bytes: number) {
   return `${mb >= 100 ? Math.round(mb) : mb.toFixed(1)}\u00a0MB`;
 }
 
-export function formatDate(iso: string) {
+export function formatDate(iso: string, locale: string) {
   const d = new Date(iso);
-  return new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Seoul" }).format(d);
+  return new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Seoul" }).format(d);
 }

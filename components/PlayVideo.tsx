@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { TRAILERS } from "@/lib/site";
+import type { TrailerId } from "@/lib/site";
 import { preload } from "react-dom";
 
 // 코덱까지 적어 두면 AV1 을 못 푸는 브라우저(구형 기기의 Safari 등)가 WebM 을 건너뛰고 MP4 로 갑니다.
@@ -9,9 +9,14 @@ import { preload } from "react-dom";
 const WEBM_TYPE = 'video/webm; codecs="av01.0.08M.10"'; // AV1 Main, level 4.0, 10비트
 const MP4_TYPE = 'video/mp4; codecs="avc1.640028"'; // H.264 High, level 4.0
 
-export function PlayVideo() {
+type Props = {
+  trailers: { file: TrailerId; title: string; label: string }[];
+  text: { picker: string; play: string; pause: string };
+};
+
+export function PlayVideo({ trailers, text }: Props) {
   const [index, setIndex] = useState(0);
-  const { file, label } = TRAILERS[index];
+  const { file, label } = trailers[index];
   const src = "/video/" + file;
   const frame = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -45,7 +50,7 @@ export function PlayVideo() {
     <figure ref={frame} className="play-frame" data-slot="play-video">
       <video key={file} ref={video} muted playsInline preload="metadata"
         poster={src + "-poster.webp"} aria-label={label}
-        onEnded={() => setIndex((i) => (i + 1) % TRAILERS.length)}>
+        onEnded={() => setIndex((i) => (i + 1) % trailers.length)}>
         <source src={src + ".webm"} type={WEBM_TYPE} />
         <source src={src + ".mp4"} type={MP4_TYPE} />
       </video>
@@ -54,7 +59,7 @@ export function PlayVideo() {
         type="button"
         className="play-surface"
         data-keep
-        aria-label={held ? "영상 재생" : "영상 멈춤"}
+        aria-label={held ? text.play : text.pause}
         onClick={() => setHeld((h) => !h)}
       >
         {held && (
@@ -65,8 +70,8 @@ export function PlayVideo() {
           </span>
         )}
       </button>
-      <figcaption className="trailer-picker" aria-label="영상 선택">
-        {TRAILERS.map(({ title, file }, i) => (
+      <figcaption className="trailer-picker" aria-label={text.picker}>
+        {trailers.map(({ title, file }, i) => (
           <button type="button" key={file} data-keep aria-pressed={index === i}
             onClick={() => { setIndex(i); setHeld(false); }}>
             {title}
