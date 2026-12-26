@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Gowun_Dodum, Nanum_Pen_Script } from "next/font/google";
 import { COPY, HOME, type Lang } from "@/lib/copy";
@@ -53,7 +54,10 @@ export function SiteDocument({ lang, children }: { lang: Lang; children: React.R
         {/* 스크립트가 도는 경우에만 영상 멈춤 버튼을 보입니다. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
