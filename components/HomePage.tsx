@@ -5,7 +5,7 @@ import { PlayVideo } from "@/components/PlayVideo";
 import { ScrollSettle } from "@/components/ScrollSettle";
 import { formatDate, formatSize, getRelease, type Download } from "@/lib/release";
 import { COPY, HOME, type Lang } from "@/lib/copy";
-import { RELEASES_URL, REPO_URL, TRAILERS } from "@/lib/site";
+import { ISSUES_URL, RELEASES_URL, REPO_URL, TRAILERS } from "@/lib/site";
 
 import fountain from "@/assets/scenes/fountain.jpg";
 import hotSpring from "@/assets/scenes/hot-spring.jpg";
@@ -257,6 +257,7 @@ export async function HomePage({ lang }: { lang: Lang }) {
         </p>
         <p className="colophon-line" lang="en">Made with Godot</p>
         <p className="colophon-links">
+          <a href={ISSUES_URL}>{t.reportBug}</a>
           <a href={REPO_URL}>{t.repository}</a>
           <a href={RELEASES_URL}>{t.allVersions}</a>
         </p>

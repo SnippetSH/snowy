@@ -57,6 +57,7 @@ type Copy = {
   firstRunTitle: string;
   firstRunReason: string;
 
+  reportBug: string;
   repository: string;
   allVersions: string;
 };
@@ -137,6 +138,7 @@ export const COPY: Record<Lang, Copy> = {
     firstRunTitle: "왜 경고가 뜨나요?",
     firstRunReason: "Snowy는 작은 무료 게임이라 유료 코드 서명 인증서를 따로 사지 않았어요. 그래서 컴퓨터가 누가 만든 게임인지 알아보지 못해요.",
 
+    reportBug: "버그 제보",
     repository: "GitHub 저장소",
     allVersions: "모든 버전",
   },
@@ -216,6 +218,7 @@ export const COPY: Record<Lang, Copy> = {
     firstRunTitle: "Why is there a warning?",
     firstRunReason: "Snowy is a small free game, and I haven’t paid for a code-signing certificate, so your system doesn’t recognize the developer.",
 
+    reportBug: "Report a bug",
     repository: "GitHub repository",
     allVersions: "All versions",
   },

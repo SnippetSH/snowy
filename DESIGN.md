@@ -229,7 +229,7 @@ Squares up near-misses at band edges. When scrolling stops (140ms idle) within 7
 Under the yard picture in the download band's left column: a pen-face head "릴리스 노트" in the Title style, then one disclosure per recent release (up to five, newest first, empty notes skipped) separated by hairlines. The summary is the tag in tabular figures, an optional title in Soft Ink and the Korean date in Faded Ink label size; hover softens it to Soft Ink. The body is GitHub's sanitised release HTML in the body face (1.0625rem, line-height 1.65, 62ch, Soft Ink), with its headings at 1.25rem in Shadow Ink, code in the Code style, 6px-rounded images, and a "GitHub에서 보기" label link closing each note.
 
 ### Colophon
-One row: twig prop and small wordmark, "Made with Godot" (marked `lang="en"`) in Faded Ink, and two links pushed right.
+One row: twig prop and small wordmark, "Made with Godot" (marked `lang="en"`) in Faded Ink, and three links pushed right: the bug report (GitHub Issues), the repository, all versions.
 
 ## Do's and Don'ts
 
