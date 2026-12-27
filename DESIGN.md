@@ -208,7 +208,7 @@ Soft pills, one filled, one outlined.
 Inherit colour with a 1px underline at 0.2em offset. Masthead and secondary links sit in Soft Ink with a 40% underline; hover turns the text to Shadow Ink and the underline to carrot.
 
 ### Language switch
-A small pill at the right end of the masthead, after the download link: "EN" and "KO" on Snow Bank, the current language filled with Shadow Ink and set in Lit Snow, the other in Soft Ink with a Packed Snow wash on hover. It is the trailer picker's shape in the page's own light. Each half is 44 by 36px and a plain link (`aria-current` on the current one): Korean lives at `/`, English at `/en`, so it works without scripts and each language can be shared by its address. Both pages share one layout (`components/HomePage.tsx`) and differ only in copy (`lib/copy.tsx`).
+A small pill at the right end of the masthead, after the download link: "EN" and "KO" on Snow Bank, the current language filled with Shadow Ink and set in Lit Snow, the other in Soft Ink with a Packed Snow wash on hover. It is the trailer picker's shape in the page's own light. Each half is 44 by 36px and a plain link (`aria-current` on the current one): Korean lives at `/`, English at `/en`, so it works without scripts and each language can be shared by its address. On a version page it keeps the version (`/0.8.0`, `/en/0.8.0`). Both pages share one layout (`components/HomePage.tsx`) and differ only in copy (`lib/copy.tsx`).
 
 ### Play-video frame (signature)
 A 6px-rounded frame across the container holding the owner's 20 s trailer, re-encoded to 1600x900 at 30fps as AV1 WebM with an H.264 MP4 fallback (each `<source>` names its codec, so browsers without AV1 take the MP4) and a first-frame poster; `object-position: 50% 30%` keeps hats in view in the wide frame. It is muted and looping and plays only when visible and when reduced motion is off. The whole frame is one button that pauses and resumes it (labelled "영상 멈춤" / "영상 재생"); while paused a 72px round ink play mark sits in the centre. The button is hidden when scripts do not run. With no footage the frame is an empty Snow in Shadow wash.
@@ -226,7 +226,15 @@ The masthead "다운로드" link, and the hero "다운로드 안내" button whil
 Squares up near-misses at band edges. When scrolling stops (140ms idle) within 72px of a settle edge, the page eases there in 220ms on a cubic out curve: the shade band (`data-settle="edges"`) offers its top at the screen top and its bottom at the screen bottom, and #download (`data-settle="top"`) offers its top. It never pulls from further than 72px, runs only on desktop with a fine pointer, is off under reduced motion, waits while a glide runs, and stops on wheel, touch or any key.
 
 ### Release notes
-Under the yard picture in the download band's left column: a pen-face head "릴리스 노트" in the Title style, then one disclosure per recent release (up to five, newest first, empty notes skipped) separated by hairlines. The summary is the tag in tabular figures, an optional title in Soft Ink and the Korean date in Faded Ink label size; hover softens it to Soft Ink. The body is GitHub's sanitised release HTML in the body face (1.0625rem, line-height 1.65, 62ch, Soft Ink), with its headings at 1.25rem in Shadow Ink, code in the Code style, 6px-rounded images, and a "GitHub에서 보기" label link closing each note.
+Under the yard picture in the download band's left column: a pen-face head "릴리스 노트" in the Title style, then one disclosure per recent release (up to five, newest first, empty notes skipped) separated by hairlines. The summary is the tag in tabular figures, an optional title in Soft Ink and the Korean date in Faded Ink label size; hover softens it to Soft Ink. The body is GitHub's sanitised release HTML in the body face (1.0625rem, line-height 1.65, 62ch, Soft Ink), with its headings at 1.25rem in Shadow Ink, code in the Code style, 6px-rounded images, and two label links closing each note: "이 버전 페이지" and "GitHub에서 보기".
+
+### Version page
+One release at its own address (`/0.8.0`, `/en/0.8.0`; `components/VersionPage.tsx`), made to be shared when a version goes up. `/v0.8.0` redirects to it, and `/latest` and `/en/latest` lead to the newest one. All on lit snow, three parts divided by hairlines:
+- **Head:** "Snowy 0.8.0" in the Display style over its date in columns 1 to 7; both downloads, their sizes and, on an older version, a link to the latest one in columns 8 to 12. The buttons always give this version's own files.
+- **Notes:** the head "릴리스 노트" in the Headline style in columns 1 to 4, and the open note in columns 5 to 12 at Lead size (line-height 1.7, 62ch, Shadow Ink) with its headings in the Title style.
+- **Other versions:** previous and next version on the left, the way back to the game's page on the right.
+
+An unknown version or address shows "찾는 페이지가 없어요" in the Display style with links home and to all versions. If GitHub can't be read, both buttons lead to that release's page on GitHub instead.
 
 ### Colophon
 One row: twig prop and small wordmark, "Made with Godot" (marked `lang="en"`) in Faded Ink, and three links pushed right: the bug report (GitHub Issues), the repository, all versions.

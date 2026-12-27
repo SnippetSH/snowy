@@ -1,58 +1,20 @@
 import Image from "next/image";
+import { Colophon } from "@/components/Colophon";
+import { DownloadControl } from "@/components/DownloadControl";
 import { GlideLink } from "@/components/GlideLink";
 import { LangSwitch } from "@/components/LangSwitch";
 import { PlayVideo } from "@/components/PlayVideo";
+import { Prop } from "@/components/Prop";
 import { ScrollSettle } from "@/components/ScrollSettle";
-import { formatDate, formatSize, getRelease, type Download } from "@/lib/release";
-import { COPY, HOME, type Lang } from "@/lib/copy";
-import { ISSUES_URL, RELEASES_URL, REPO_URL, TRAILERS } from "@/lib/site";
+import { formatDate, formatSize, getRelease } from "@/lib/release";
+import { COPY, HOME, versionPath, type Lang } from "@/lib/copy";
+import { RELEASES_URL, TRAILERS } from "@/lib/site";
 
 import fountain from "@/assets/scenes/fountain.jpg";
 import hotSpring from "@/assets/scenes/hot-spring.jpg";
 import bedroom from "@/assets/scenes/bedroom.jpg";
 import yard from "@/assets/scenes/yard.jpg";
 import coalFace from "@/assets/props/coal-face.png";
-import twig from "@/assets/props/twig.png";
-
-/** 도구 칸에서 잘라 낸 소품. 파일은 캡처의 2배 크기이고, 캡처의 1.4배로 보여 줍니다. */
-function Prop({ src, className }: { src: typeof twig; className: string }) {
-  return (
-    <Image
-      src={src}
-      width={Math.round(src.width * 0.7)}
-      height={Math.round(src.height * 0.7)}
-      alt=""
-      aria-hidden="true"
-      unoptimized
-      className={`prop ${className}`}
-    />
-  );
-}
-
-/** 플랫폼별 다운로드 버튼. 릴리스 상태에 따라 문구와 목적지가 함께 바뀝니다. */
-function DownloadControl({ d, primary, lang }: { d: Download; primary: boolean; lang: Lang }) {
-  const t = COPY[lang];
-  const cls = primary ? "btn" : "btn btn--quiet";
-  if (d.kind === "missing" || !d.href) {
-    return (
-      <span className="btn btn--quiet" aria-disabled="true">
-        {t.missing(d.label)}
-      </span>
-    );
-  }
-  if (d.kind === "page") {
-    return (
-      <a className={cls} href={d.href}>
-        {t.page(d.label)}
-      </a>
-    );
-  }
-  return (
-    <a className={cls} href={d.href}>
-      {t.direct(d.label)}
-    </a>
-  );
-}
 
 /** 두 언어가 함께 쓰는 소개 페이지. 문구는 lib/copy.tsx 에서 가져옵니다. */
 export async function HomePage({ lang }: { lang: Lang }) {
@@ -193,9 +155,14 @@ export async function HomePage({ lang }: { lang: Lang }) {
                   </summary>
                   {/* GitHub 이 릴리스 노트 마크다운을 정리해서 만든 HTML 입니다. */}
                   <div className="note-body" lang={n.lang} dangerouslySetInnerHTML={{ __html: n.html }} />
-                  <a className="note-link" href={n.url}>
-                    {t.viewOnGitHub}
-                  </a>
+                  <p className="note-links">
+                    <a className="note-link" href={versionPath(lang, n.version)}>
+                      {t.viewVersion}
+                    </a>
+                    <a className="note-link" href={n.url}>
+                      {t.viewOnGitHub}
+                    </a>
+                  </p>
                 </details>
               ))}
             </div>
@@ -250,18 +217,7 @@ export async function HomePage({ lang }: { lang: Lang }) {
         </section>
       </main>
 
-      <footer className="colophon container">
-        <p className="colophon-mark">
-          <Prop src={twig} className="prop--twig" />
-          <span className="wordmark">Snowy</span>
-        </p>
-        <p className="colophon-line" lang="en">Made with Godot</p>
-        <p className="colophon-links">
-          <a href={ISSUES_URL}>{t.reportBug}</a>
-          <a href={REPO_URL}>{t.repository}</a>
-          <a href={RELEASES_URL}>{t.allVersions}</a>
-        </p>
-      </footer>
+      <Colophon lang={lang} />
       <ScrollSettle />
     </>
   );

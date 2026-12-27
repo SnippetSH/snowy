@@ -10,6 +10,11 @@ export type Lang = "ko" | "en";
 /** 언어별 첫 화면 주소 */
 export const HOME: Record<Lang, string> = { ko: "/", en: "/en" };
 
+/** 버전 페이지 주소. version 은 태그에서 앞의 v 를 뺀 것 (예: /0.8.0, /en/0.8.0) */
+export function versionPath(lang: Lang, version: string) {
+  return `${lang === "ko" ? "" : HOME[lang]}/${version}`;
+}
+
 type Copy = {
   metaTitle: string;
   description: string;
@@ -44,6 +49,20 @@ type Copy = {
   notesLanguage: string;
   prerelease: string;
   viewOnGitHub: string;
+  viewVersion: string;
+
+  /** 버전 페이지 (components/VersionPage.tsx) */
+  versionDescription: (version: string, date: string | null) => string;
+  newestVersion: (version: string) => string;
+  olderVersion: (version: string) => string;
+  newerVersion: (version: string) => string;
+  versionNavLabel: string;
+  aboutGame: string;
+  /** 노트가 이 페이지의 언어로 쓰이지 않았을 때 */
+  noteLanguage: string;
+  noNotes: string;
+  unknownVersion: string;
+  missingTitle: string;
 
   downloadTitle: string;
   direct: (platform: string) => string;
@@ -109,6 +128,18 @@ export const COPY: Record<Lang, Copy> = {
     notesLanguage: "영어로만 쓴 릴리스 노트도 있어요.",
     prerelease: "시험판",
     viewOnGitHub: "GitHub에서 보기",
+    viewVersion: "이 버전 페이지",
+
+    versionDescription: (v, date) => `${date ? `${date}에 올린 ` : ""}Snowy ${v}의 다운로드와 릴리스 노트예요.`,
+    newestVersion: (v) => `최신 버전 ${v} 보기`,
+    olderVersion: (v) => `이전 버전 ${v}`,
+    newerVersion: (v) => `다음 버전 ${v}`,
+    versionNavLabel: "다른 버전",
+    aboutGame: "게임 소개 보기",
+    noteLanguage: "이 릴리스 노트는 영어로만 썼어요.",
+    noNotes: "이 버전에는 릴리스 노트가 없어요.",
+    unknownVersion: "지금은 버전 정보를 불러오지 못했어요. 버튼은 GitHub의 릴리스 페이지로 이어져요.",
+    missingTitle: "찾는 페이지가 없어요",
 
     downloadTitle: "Snowy 다운로드",
     direct: (p) => `${p} 다운로드`,
@@ -189,6 +220,18 @@ export const COPY: Record<Lang, Copy> = {
     notesLanguage: "Older release notes are only available in Korean.",
     prerelease: "Pre-release",
     viewOnGitHub: "View on GitHub",
+    viewVersion: "Version page",
+
+    versionDescription: (v, date) => `Downloads and release notes for Snowy ${v}${date ? `, released ${date}` : ""}.`,
+    newestVersion: (v) => `See the latest version, ${v}`,
+    olderVersion: (v) => `Previous version ${v}`,
+    newerVersion: (v) => `Next version ${v}`,
+    versionNavLabel: "Other versions",
+    aboutGame: "About the game",
+    noteLanguage: "These release notes are only available in Korean.",
+    noNotes: "This version has no release notes.",
+    unknownVersion: "Version details couldn’t be loaded right now. The buttons go to the release page on GitHub.",
+    missingTitle: "This page doesn’t exist",
 
     downloadTitle: "Download Snowy",
     direct: (p) => `Download for ${p}`,
