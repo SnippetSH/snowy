@@ -1,6 +1,6 @@
 import { HOME, versionPath, type Lang } from "./copy";
 import { pickNote } from "./notes";
-import { PLATFORMS, RELEASES_URL, REPO, latestDownloadUrl, taggedDownloadUrl, type PlatformId } from "./site";
+import { PLATFORMS, PLAY_VERSION_URL, RELEASES_URL, REPO, latestDownloadUrl, taggedDownloadUrl, type PlatformId } from "./site";
 
 /** 페이지를 다시 만드는 간격(초). 새 릴리스와 고친 릴리스 노트는 이 시간 안에 페이지에 나타납니다. */
 export const RELEASE_REVALIDATE = 600;
@@ -133,6 +133,24 @@ const findAsset = (r: GitHubRelease, fileNames: readonly string[]) =>
 /** 올라와 있는 모든 버전, 최근 것부터. 읽지 못했으면 빈 목록 */
 export async function listVersions(): Promise<string[]> {
   return ((await fetchReleases()) ?? []).map(versionOf).filter((v) => VERSION_SHAPE.test(v));
+}
+
+/** 지금 웹에 올라가 있는 버전. 읽지 못했거나 버전 모양이 아니면 null */
+async function fetchWebVersion(): Promise<string | null> {
+  try {
+    const res = await fetch(PLAY_VERSION_URL, { next: { revalidate: RELEASE_REVALIDATE }, signal: AbortSignal.timeout(5000) });
+    if (!res.ok) return null;
+    const version = (await res.text()).trim().replace(/^v/i, "");
+    return VERSION_SHAPE.test(version) ? version : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 앱의 최신 버전과 웹 버전. 둘 중 하나라도 읽지 못했으면 견줄 수 없으니 null */
+export async function getAppAndWebVersions(): Promise<{ app: string; web: string } | null> {
+  const [[app], web] = await Promise.all([listVersions(), fetchWebVersion()]);
+  return app && web ? { app, web } : null;
 }
 
 /** /latest 가 보내는 주소. 릴리스가 없거나 읽지 못했으면 첫 화면으로 */

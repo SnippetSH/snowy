@@ -8,6 +8,11 @@ export const REPO_URL = `https://github.com/${REPO.owner}/${REPO.name}`;
 export const RELEASES_URL = `${REPO_URL}/releases`;
 export const ISSUES_URL = `${REPO_URL}/issues`;
 
+/** 브라우저에서 바로 하는 웹 버전 (snowman-browser). 언어는 게임이 브라우저 설정을 보고 고릅니다. */
+export const PLAY_URL = "https://snowy-play.seungh.com";
+/** 웹 버전의 현재 버전. "0.8.2" 같은 글자만 돌려줍니다. */
+export const PLAY_VERSION_URL = `${PLAY_URL}/api/version`;
+
 /** 릴리스에 올리는 파일. 이름은 snowman 프로젝트의 build.bat 이 만드는 이름과 같아야 합니다.
  * 여러 개면 앞의 것부터 찾습니다. Windows 는 0.4.1 까지 Snowy.tar.gz 였고 그다음부터 Snowy.zip 입니다. */
 export const PLATFORMS = [

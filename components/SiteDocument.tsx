@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Gowun_Dodum, Nanum_Pen_Script } from "next/font/google";
-import { COPY, HOME, versionPath, type Lang } from "@/lib/copy";
+import { COPY, HOME, PLAY, versionPath, type Lang } from "@/lib/copy";
 import { formatDate, type VersionInfo } from "@/lib/release";
 import "@/app/globals.css";
 
@@ -44,6 +44,12 @@ export function versionMetadata(lang: Lang, info: VersionInfo): Metadata {
     description: COPY[lang].versionDescription(info.version, date),
     paths: { ko: versionPath("ko", info.version), en: versionPath("en", info.version) },
   });
+}
+
+/** 웹 버전 소개 페이지의 제목과 공유 미리보기. */
+export function playMetadata(lang: Lang): Metadata {
+  const { metaTitle, description } = COPY[lang].web;
+  return pageMetadata(lang, { title: metaTitle, ogTitle: metaTitle, description, paths: PLAY });
 }
 
 function pageMetadata(lang: Lang, page: { title: string; ogTitle: string; description: string; paths: Record<Lang, string> }): Metadata {

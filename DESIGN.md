@@ -152,7 +152,7 @@ Every colour comes from the captures: snow in light, snow in shadow, the shadow 
 ### Named Rules
 **The Measured Colour Rule.** A new colour enters only when it is measured from a game capture or an in-game item; nothing is picked by taste, and a measured colour is adjusted only in lightness and chroma, on its measured hue, at the owner's request.
 
-**The One Carrot Rule.** Carrot orange marks the download and nothing else that fills space. Links may take it only as an underline on hover.
+**The One Carrot Rule.** Carrot orange marks the download, or on `/play` the button into the game, and nothing else that fills space. Links may take it only as an underline on hover.
 
 **The Committed Shade Rule.** Snow in Shadow is a full-bleed band ground, used at full strength, never thinned into a tint or turned into a gradient.
 
@@ -180,7 +180,7 @@ A centred container (1320px max, 56px gutters, 24px under 60rem, 18px under 40re
 
 On desktop (from 60.0625rem) the shade band is exactly one screen: `min-height: 100svh`, content centred vertically, 64px block padding, a one-line head across columns 1 to 9, the fountain frame keeps the full column width and is capped at `100svh - 360px` (on short screens the cap crops it, holding the fountain's snowman at 50% 40%). The stacked pair has no aspect ratio of its own there: each frame fills what its row leaves after the caption and crops to it, the hot spring held at 50% 55% (the lantern) and the bedroom at 50% 25% (the bed under the window). Under 60rem the three return to their own ratios (1148:792, 1280:800, 840:787) in one column. Photos are sized by the screen's height so the band never spills.
 
-The play-video frame spans the container at the screen's remaining height (clamp 300px to 680px of `100svh - 390px`) so the first viewport holds the frame, the hero line and both downloads; under 60rem it falls back to 16:9. Section rhythm is 120px for the shade band below desktop and 152px/120px around the download band (80 to 104px under 60rem, 64 to 80px under 40rem). The download section is at least one screen tall (`min-height: 100svh`) and carries `scroll-margin-top: calc(64px - 152px)` (there is no root `scroll-padding-top`), so an anchor jump or glide to #download lands with its content 64px from the top and no shade band showing. Below 60rem every grid collapses to one column and the download copy moves above its picture and notes; below 40rem buttons go full width.
+The play-video frame spans the container at the screen's remaining height (clamp 300px to 680px of `100svh - 390px`) so the first viewport holds the frame, the hero line, both downloads and the web note; under 60rem it falls back to 16:9. Section rhythm is 120px for the shade band below desktop and 152px/120px around the download band (80 to 104px under 60rem, 64 to 80px under 40rem). The download section is at least one screen tall (`min-height: 100svh`) and carries `scroll-margin-top: calc(64px - 152px)` (there is no root `scroll-padding-top`), so an anchor jump or glide to #download lands with its content 64px from the top and no shade band showing. Below 60rem every grid collapses to one column and the download copy moves above its picture and notes; below 40rem buttons go full width.
 
 Spacing steps are 4, 8, 12, 16, 24, 40, 64 and 96px.
 
@@ -205,7 +205,10 @@ Soft pills, one filled, one outlined.
 - **Unavailable:** rendered as a quiet pill with `aria-disabled`, 0.55 opacity, not-allowed cursor, and no hover or press response; copy "Windows 준비 중" / "macOS 준비 중".
 
 ### Links
-Inherit colour with a 1px underline at 0.2em offset. Masthead and secondary links sit in Soft Ink with a 40% underline; hover turns the text to Shadow Ink and the underline to carrot.
+Inherit colour with a 1px underline at 0.2em offset. Masthead and secondary links sit in Soft Ink with a 40% underline; hover turns the text to Shadow Ink and the underline to carrot. The masthead holds two of them side by side in the same style: "웹에서 플레이" / "Play in browser", which opens the web version's page (`/play`, `/en/play`), then "다운로드". The game needs a keyboard and mouse, so the first is hidden under 40rem and wherever touch is the main pointer.
+
+### Web note
+Two short lines in the body face and Soft Ink, 16px under the hero downloads: the first links to the web version's page in Shadow Ink, the second says saves can be moved between the web and the app. Hidden where the masthead's web link is. How to move a save ("세이브 옮기기") sits under the platforms in the download band.
 
 ### Language switch
 A small pill at the right end of the masthead, after the download link: "EN" and "KO" on Snow Bank, the current language filled with Shadow Ink and set in Lit Snow, the other in Soft Ink with a Packed Snow wash on hover. It is the trailer picker's shape in the page's own light. Each half is 44 by 36px and a plain link (`aria-current` on the current one): Korean lives at `/`, English at `/en`, so it works without scripts and each language can be shared by its address. On a version page it keeps the version (`/0.8.0`, `/en/0.8.0`). Both pages share one layout (`components/HomePage.tsx`) and differ only in copy (`lib/copy.tsx`).
@@ -235,6 +238,9 @@ One release at its own address (`/0.8.0`, `/en/0.8.0`; `components/VersionPage.t
 - **Other versions:** previous and next version on the left, the way back to the game's page on the right.
 
 An unknown version or address shows "찾는 페이지가 없어요" in the Display style with links home and to all versions. If GitHub can't be read, both buttons lead to that release's page on GitHub instead.
+
+### Web version page
+`/play` and `/en/play` (`components/PlayPage.tsx`), one screen on lit snow. Columns 1 to 5 hold the title in the Display style (Headline size in English, to stay on one line), the lede, four short facts (what you need, the first time, saves, and that the web version trails the app, with both current versions) and one filled button to the game (`PLAY_URL` in `lib/site.ts`); columns 6 to 12 hold the fountain capture. Where touch is the main pointer, a line asking to open the page on a computer takes the button's place.
 
 ### Colophon
 One row: twig prop and small wordmark, "Made with Godot" (marked `lang="en"`) in Faded Ink, and three links pushed right: the bug report (GitHub Issues), the repository, all versions.

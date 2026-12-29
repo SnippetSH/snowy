@@ -7,7 +7,7 @@ import { PlayVideo } from "@/components/PlayVideo";
 import { Prop } from "@/components/Prop";
 import { ScrollSettle } from "@/components/ScrollSettle";
 import { formatDate, formatSize, getRelease } from "@/lib/release";
-import { COPY, HOME, versionPath, type Lang } from "@/lib/copy";
+import { COPY, HOME, PLAY, versionPath, type Lang } from "@/lib/copy";
 import { RELEASES_URL, TRAILERS } from "@/lib/site";
 
 import fountain from "@/assets/scenes/fountain.jpg";
@@ -33,6 +33,9 @@ export async function HomePage({ lang }: { lang: Lang }) {
           Snowy
         </a>
         <div className="masthead-side">
+          <a className="masthead-link masthead-play" href={PLAY[lang]}>
+            {t.playOnWeb}
+          </a>
           <GlideLink className="masthead-link" href="#download">
             {t.downloadLink}
           </GlideLink>
@@ -62,6 +65,7 @@ export async function HomePage({ lang }: { lang: Lang }) {
                   </>
                 )}
               </div>
+              <p className="web-note">{t.webNote((text) => <a href={PLAY[lang]}>{text}</a>)}</p>
             </div>
           </div>
         </section>
@@ -187,6 +191,11 @@ export async function HomePage({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ul>
+
+            <div className="saves">
+              <h3>{t.savesTitle}</h3>
+              <p className="platform-note">{t.savesHowTo}</p>
+            </div>
 
             <p className="version">
               {release.state === "ok" && release.tag && (

@@ -110,7 +110,7 @@
 .play-frame {
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-width: clamp(760px, calc((100svh - 310px) * 16 / 9), 1240px);
+  max-width: clamp(760px, calc((100svh - 360px) * 16 / 9), 1240px);
   margin-inline: auto;
   border-radius: var(--radius-frame);
 }
@@ -204,6 +204,11 @@ html:not(.js) .play-surface { display: none; }
 :lang(en) > body .lede { max-width: 40ch; }
 
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+/* 다운로드 버튼 바로 아래, 웹 버전으로 가는 링크와 세이브 안내 */
+.web-note { margin-top: calc(-1 * var(--space-xs)); font-size: var(--text-md); line-height: 1.55; color: var(--color-ink-2); }
+.web-note a { color: var(--color-ink); transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.web-note a:hover { text-decoration-color: var(--color-accent); }
 
 /* ---------- props cut from the toolbar ---------- */
 
@@ -342,6 +347,9 @@ html:not(.js) .play-surface { display: none; }
 .platform-file { font-size: var(--text-sm); color: var(--color-muted); }
 .platform-note { max-width: 38ch; font-size: var(--text-md); color: var(--color-ink-2); }
 
+.saves { margin-top: var(--space-xl); }
+.saves h3 { margin-bottom: var(--space-2xs); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.6; color: var(--color-ink); }
+
 .version {
   margin-top: var(--space-xl);
   padding-top: var(--space-md);
@@ -417,6 +425,26 @@ html:not(.js) .play-surface { display: none; }
 :is(.release-latest, .release-nav, .release-missing-links) a:hover { color: var(--color-ink); text-decoration-color: var(--color-accent); }
 :is(.release-latest, .release-nav, .release-missing-links) a:active { color: var(--color-ink); }
 
+/* ---------- web version (/play): a short introduction, then one button to the game ---------- */
+
+.web {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  align-items: center;
+  padding-block: var(--space-lg) var(--space-xl);
+}
+.web-text { grid-column: 1 / span 5; }
+.web h1 { font-size: var(--text-display); line-height: 1; color: var(--color-ink); }
+/* the English title is longer; one step down keeps it on one line */
+:lang(en) > body .web h1 { font-size: var(--text-section); }
+.web .lede { margin-top: var(--space-md); }
+.web-facts { display: grid; gap: var(--space-md); margin: var(--space-lg) 0; }
+.web-facts dt { color: var(--color-ink); }
+.web-facts dd { max-width: 42ch; margin: 0; color: var(--color-ink-2); }
+.web-touch { display: none; max-width: 42ch; color: var(--color-ink); }
+.web-picture { grid-column: 6 / span 7; aspect-ratio: 1148 / 792; }
+
 /* ---------- footer ---------- */
 
 .colophon {
@@ -485,6 +513,9 @@ html:not(.js) .play-surface { display: none; }
   .release-notes { row-gap: var(--space-md); padding-block: var(--space-xl); }
   .release-name, .release-get, .release-notes h2, .release-notes-text { grid-column: 1 / -1; }
 
+  .web { row-gap: var(--space-xl); padding-block: var(--space-lg) var(--space-xl); }
+  .web-text, .web-picture { grid-column: 1 / -1; }
+
   .colophon-links { margin-left: 0; }
 }
 
@@ -492,6 +523,15 @@ html:not(.js) .play-surface { display: none; }
   .actions .btn, .platform .btn { width: 100%; justify-content: center; }
   .platform { justify-items: stretch; }
   .release-nav-home { margin-left: 0; }
+}
+
+/* 웹 버전은 키보드와 마우스가 있어야 해서, 휴대폰과 터치가 기본인 기기에서는 링크를 뺍니다 */
+@media (max-width: 40rem), (pointer: coarse) {
+  .masthead-play, .web-note { display: none; }
+}
+@media (pointer: coarse) {
+  .web-go { display: none; }
+  .web-touch { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
